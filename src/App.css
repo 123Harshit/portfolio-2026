@@ -184,6 +184,19 @@
   background: var(--surface-container-high);
 }
 
+.hero__btn--play {
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: var(--on-surface);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hero__btn--play:hover {
+  color: var(--primary);
+}
+
 .hero__badges {
   display: flex;
   flex-wrap: wrap;

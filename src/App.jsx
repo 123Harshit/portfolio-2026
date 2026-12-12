@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Navbar from './components/Navbar'
 import './App.css'
+
+// Loaded only when someone opens it, so the main page bundle doesn't grow.
+const PlayerView = lazy(() => import('./components/PlayerView/PlayerView'))
 
 function ImagePreview({ src, alt, className }) {
   const [hover, setHover] = useState(false)
@@ -25,9 +28,20 @@ function ImagePreview({ src, alt, className }) {
 }
 
 function App() {
+  const [playerOpen, setPlayerOpen] = useState(() => window.location.hash.startsWith('#player'))
+
+  const openPlayer = () => {
+    window.history.replaceState(null, '', '#player')
+    setPlayerOpen(true)
+  }
+  const closePlayer = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setPlayerOpen(false)
+  }
+
   return (
     <>
-      <Navbar />
+      <Navbar onOpenPlayer={openPlayer} />
 
       <main className="main">
         {/* Hero */}
@@ -50,6 +64,10 @@ function App() {
               <a href="mailto:singhalharshit70@gmail.com" className="hero__btn hero__btn--secondary">
                 Get in Touch
               </a>
+              <button type="button" className="hero__btn hero__btn--play" onClick={openPlayer}>
+                <span className="material-symbols-outlined">play_circle</span>
+                Watch it as a video
+              </button>
             </div>
           </div>
           <div className="hero__badges">
@@ -390,6 +408,12 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {playerOpen && (
+        <Suspense fallback={null}>
+          <PlayerView onExit={closePlayer} />
+        </Suspense>
+      )}
     </>
   )
 }

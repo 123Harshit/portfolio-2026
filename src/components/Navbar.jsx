@@ -9,7 +9,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ onOpenPlayer }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('#')
@@ -60,9 +60,17 @@ export default function Navbar() {
           ))}
         </div>
 
+        <div className="navbar__actions">
+        {onOpenPlayer && (
+          <button type="button" className="navbar__player" onClick={onOpenPlayer} aria-label="Open player view">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <span>Player view</span>
+          </button>
+        )}
         <a href={`${import.meta.env.BASE_URL}HARSHIT_SINGHAL_Resume.pdf`} download className="navbar__cta">
           Resume
         </a>
+        </div>
 
         <button
           className="navbar__mobile-toggle"

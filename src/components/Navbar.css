@@ -130,3 +130,44 @@
   padding: 24px 32px;
   gap: 20px;
 }
+
+/* Player view entry point */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__player {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar__player:hover {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+}
+
+@media (max-width: 767px) {
+  .navbar__player {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .navbar__player span {
+    display: none;
+  }
+}
