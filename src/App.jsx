@@ -30,8 +30,8 @@ function ImagePreview({ src, alt, className }) {
 function App() {
   const [playerOpen, setPlayerOpen] = useState(() => window.location.hash.startsWith('#player'))
 
-  const openPlayer = () => {
-    window.history.replaceState(null, '', '#player')
+  const openPlayer = (chapterId) => {
+    window.history.replaceState(null, '', typeof chapterId === 'string' ? `#player=${chapterId}` : '#player')
     setPlayerOpen(true)
   }
   const closePlayer = () => {
@@ -188,6 +188,26 @@ function App() {
                 <div className="works__item-overlay">
                   <span className="works__item-label">VidAI Scheduler</span>
                   <span className="works__item-tag">React &middot; ShadCN UI &middot; Cron</span>
+                </div>
+              </div>
+              <div className="works__item works__item--full knoqq-card">
+                <div className="knoqq-card__text">
+                  <span className="knoqq-card__kicker">Startup &middot; 2026</span>
+                  <h3 className="knoqq-card__title">knoqq</h3>
+                  <p className="knoqq-card__desc">
+                    Home help in Bengaluru that you book by the hour, not by the task. I co-founded it with a
+                    friend, built the partner app and the landing site, and worked across the backend and the
+                    admin dashboard.
+                  </p>
+                  <span className="works__item-tag">React Native &middot; Fastify &middot; Supabase &middot; Next.js &middot; Astro</span>
+                  <button type="button" className="knoqq-card__play" onClick={() => openPlayer('knoqq')}>
+                    <span className="material-symbols-outlined">play_circle</span>
+                    Watch this chapter
+                  </button>
+                </div>
+                <div className="knoqq-card__phones">
+                  <img src={`${import.meta.env.BASE_URL}knoqq/schedule.webp`} alt="knoqq customer app: picking a date, duration and time slot" loading="lazy" />
+                  <img src={`${import.meta.env.BASE_URL}knoqq/booking.webp`} alt="knoqq customer app: booking confirmed" loading="lazy" />
                 </div>
               </div>
             </div>

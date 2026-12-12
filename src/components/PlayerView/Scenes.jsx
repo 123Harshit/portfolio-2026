@@ -346,6 +346,50 @@ function Health({ p }) {
   )
 }
 
+function Knoqq({ p }) {
+  const slots = ['30 min', '1 hr', '1.5 hr', '2 hr']
+  const pick = Math.min(slots.length - 1, Math.floor(seg(p, 0.05, 0.3) * slots.length))
+  const steps = ['Booked', 'Partner assigned', 'On the way', 'Done']
+  const step = Math.floor(seg(p, 0.3, 0.75) * steps.length)
+  const clients = ['Customer app', 'Partner app', 'Admin']
+  const services = ['Razorpay', 'Phone OTP', 'Push alerts']
+  const lit = (i) => p > 0.3 + i * 0.1
+  return (
+    <div className="sc-kq">
+      <div className="sc-kq__phone">
+        <div className="sc-kq__brand">knoqq</div>
+        <div className="sc-kq__q">How long do you need help?</div>
+        <div className="sc-kq__slots">
+          {slots.map((s, i) => (
+            <span key={s} className={i === pick ? 'is-on' : ''}>{s}</span>
+          ))}
+        </div>
+        <ol className="sc-kq__steps">
+          {steps.map((s, i) => (
+            <li key={s} className={i < step ? 'is-done' : i === step ? 'is-now' : ''}>{s}</li>
+          ))}
+        </ol>
+      </div>
+      <div className="sc-kq__arch">
+        <div className="sc-kq__row">
+          {clients.map((c, i) => (
+            <span key={c} className={`sc-kq__box ${lit(0) ? 'is-on' : ''} ${i === 1 ? 'is-mine' : ''}`}>{c}</span>
+          ))}
+        </div>
+        <div className={`sc-kq__wire ${lit(1) ? 'is-on' : ''}`} />
+        <div className={`sc-kq__box sc-kq__box--wide ${lit(1) ? 'is-on' : ''}`}>Fastify API</div>
+        <div className={`sc-kq__wire ${lit(2) ? 'is-on' : ''}`} />
+        <div className={`sc-kq__box sc-kq__box--wide ${lit(2) ? 'is-on' : ''}`}>Supabase · Postgres, Auth, Realtime</div>
+        <div className="sc-kq__row sc-kq__row--small">
+          {services.map((s, i) => (
+            <span key={s} className={`sc-kq__chip ${p > 0.6 + i * 0.08 ? 'is-on' : ''}`}>{s}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Outro({ p }) {
   const a = ease(seg(p, 0, 0.3))
   return (
@@ -378,6 +422,7 @@ const SCENES = {
   perf: Perf,
   gcp: Gcp,
   health: Health,
+  knoqq: Knoqq,
   outro: Outro,
 }
 

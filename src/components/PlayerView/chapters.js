@@ -21,6 +21,7 @@ export const CONTACT = {
 export const ORGS = {
   deloitte: 'Deloitte (HashedIn)',
   fubo: 'FuboTV',
+  knoqq: 'knoqq (startup)',
 }
 
 export const CHAPTERS = [
@@ -171,6 +172,29 @@ export const CHAPTERS = [
       { value: 'Helm + K8s', label: 'deploys' },
     ],
     stats: { Platform: 'GCP, GKE, Helm', Access: 'SSO / IAP allowlists' },
+  },
+  {
+    id: 'knoqq',
+    title: 'knoqq',
+    org: 'knoqq',
+    when: 'Apr to Jun 2026',
+    scene: 'knoqq',
+    headline: 'Co-founded a home-help startup',
+    summary:
+      'Co-founded knoqq, hourly home help in Bengaluru. Built the partner app and landing site, and worked on the backend and admin dashboard.',
+    transcript:
+      'Alongside my job, I co-founded knoqq with a friend: home help in Bengaluru that you book by the hour, not by the task. My co-founder built the customer app. I built the partner app in React Native and the landing site, and worked across the Fastify and Supabase backend and the admin dashboard, with Razorpay payments, phone OTP and push alerts.',
+    metrics: [
+      { value: '130+', label: 'sign-ups before launch' },
+      { value: '4', label: 'apps and sites shipped' },
+    ],
+    stats: {
+      Backend: 'Fastify + Supabase (Postgres, Auth, Realtime)',
+      Apps: 'React Native partner app, KMP customer app',
+      Admin: 'Next.js',
+      Site: 'Astro',
+      Payments: 'Razorpay',
+    },
   },
   {
     id: 'game-health',
