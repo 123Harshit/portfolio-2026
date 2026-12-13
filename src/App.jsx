@@ -190,24 +190,70 @@ function App() {
                   <span className="works__item-tag">React &middot; ShadCN UI &middot; Cron</span>
                 </div>
               </div>
-              <div className="works__item works__item--full knoqq-card">
-                <div className="knoqq-card__text">
-                  <span className="knoqq-card__kicker">Startup &middot; 2026</span>
-                  <h3 className="knoqq-card__title">knoqq</h3>
-                  <p className="knoqq-card__desc">
+              <h3 className="works__subhead">Things I built on my own</h3>
+              <div className="works__item works__item--full side-card side-card--knoqq">
+                <div className="side-card__text">
+                  <span className="side-card__kicker">Startup &middot; 2026</span>
+                  <h3 className="side-card__title">knoqq</h3>
+                  <p className="side-card__desc">
                     Home help in Bengaluru that you book by the hour, not by the task. I co-founded it with a
                     friend, built the partner app and the landing site, and worked across the backend and the
                     admin dashboard.
                   </p>
                   <span className="works__item-tag">React Native &middot; Fastify &middot; Supabase &middot; Next.js &middot; Astro</span>
-                  <button type="button" className="knoqq-card__play" onClick={() => openPlayer('knoqq')}>
+                  <button type="button" className="side-card__play" onClick={() => openPlayer('knoqq')}>
                     <span className="material-symbols-outlined">play_circle</span>
                     Watch this chapter
                   </button>
                 </div>
-                <div className="knoqq-card__phones">
+                <div className="side-card__phones">
                   <img src={`${import.meta.env.BASE_URL}knoqq/schedule.webp`} alt="knoqq customer app: picking a date, duration and time slot" loading="lazy" />
                   <img src={`${import.meta.env.BASE_URL}knoqq/booking.webp`} alt="knoqq customer app: booking confirmed" loading="lazy" />
+                </div>
+              </div>
+              <div className="works__item works__item--full side-card side-card--subs">
+                <div className="subs-mock" aria-hidden="true">
+                  <div className="subs-mock__frame">
+                    <span className="subs-mock__state">Paused</span>
+                    <div className="subs-mock__line">
+                      We totally{' '}
+                      <span className="subs-mock__word">
+                        nailed
+                        <span className="subs-mock__card">
+                          <span>
+                            <strong>nailed</strong> <em>slang</em>
+                          </span>
+                          <span>did it perfectly</span>
+                          <small>Here: the team did the job really well.</small>
+                        </span>
+                      </span>{' '}
+                      it.
+                    </div>
+                  </div>
+                </div>
+                <div className="side-card__text">
+                  <span className="side-card__kicker side-card__kicker--subs">Chrome extension &middot; 2026</span>
+                  <h3 className="side-card__title">Subtitle Word Lookup</h3>
+                  <p className="side-card__desc">
+                    Click any word in Netflix, Prime Video, YouTube, JioHotstar or SonyLIV subtitles. The video pauses
+                    and a card explains what that word means in that line, slang and idioms included.
+                  </p>
+                  <span className="works__item-tag">Manifest V3 &middot; Shadow DOM &middot; MutationObserver &middot; Gemini</span>
+                  <div className="side-card__actions">
+                    <a
+                      className="side-card__link"
+                      href="https://chromewebstore.google.com/detail/subtitle-word-lookup/paleokigepdehepligagfeffkninnoap"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="material-symbols-outlined">extension</span>
+                      Add to Chrome
+                    </a>
+                    <button type="button" className="side-card__play" onClick={() => openPlayer('subtitle-lookup')}>
+                      <span className="material-symbols-outlined">play_circle</span>
+                      Watch this chapter
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

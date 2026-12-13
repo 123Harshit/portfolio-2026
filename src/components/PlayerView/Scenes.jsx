@@ -390,6 +390,49 @@ function Knoqq({ p }) {
   )
 }
 
+function Subtitles({ p }) {
+  const clickAt = 0.32
+  const clicked = p >= clickAt
+  const t = Math.min(p, clickAt) // the picture freezes once the word is clicked
+  const arrive = ease(seg(p, 0.08, clickAt))
+  const card = ease(seg(p, clickAt + 0.02, clickAt + 0.12))
+  const meaning = 'did it perfectly'
+  const context = 'Here: the team did the job really well.'
+  const sites = ['YouTube', 'Netflix', 'Prime Video', 'JioHotstar', 'SonyLIV']
+  return (
+    <div className="sc-subs">
+      <div className="sc-subs__sites">
+        {sites.map((s, i) => (
+          <span key={s} className={p > 0.72 + i * 0.05 ? 'is-on' : ''}>{s}</span>
+        ))}
+      </div>
+      <div className="sc-subs__frame">
+        <div className="sc-clip__court" />
+        <span className="sc-clip__dot" style={{ left: `${20 + t * 90}%`, top: `${55 - Math.sin(t * 14) * 12}%` }} />
+        <span className="sc-clip__dot sc-clip__dot--b" style={{ left: `${72 - t * 60}%`, top: `${42 + Math.cos(t * 11) * 10}%` }} />
+        <div className={`sc-subs__state ${clicked ? 'is-paused' : ''}`}>{clicked ? 'Paused' : 'Playing'}</div>
+        <div className="sc-subs__line">
+          We totally{' '}
+          <span className={`sc-subs__word ${clicked ? 'is-hit' : ''}`}>
+            nailed
+            <span className="sc-subs__card" style={{ opacity: card, transform: `translate(-50%, ${(1 - card) * 1.5}cqw)` }}>
+              <span className="sc-subs__card-head">
+                <b>nailed</b> <i>slang</i>
+              </span>
+              <span className="sc-subs__card-mean">{typed(meaning, seg(p, 0.42, 0.55))}</span>
+              <span className="sc-subs__card-ctx">{typed(context, seg(p, 0.55, 0.72))}</span>
+            </span>
+            {!clicked || p < clickAt + 0.04 ? (
+              <span className="sc-subs__cursor" style={{ transform: `translate(${(1 - arrive) * 14}cqw, ${(1 - arrive) * -9}cqw)` }} />
+            ) : null}
+          </span>{' '}
+          it.
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Outro({ p }) {
   const a = ease(seg(p, 0, 0.3))
   return (
@@ -423,6 +466,7 @@ const SCENES = {
   gcp: Gcp,
   health: Health,
   knoqq: Knoqq,
+  subtitles: Subtitles,
   outro: Outro,
 }
 

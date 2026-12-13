@@ -22,6 +22,7 @@ export const ORGS = {
   deloitte: 'Deloitte (HashedIn)',
   fubo: 'FuboTV',
   knoqq: 'knoqq (startup)',
+  side: 'Side project',
 }
 
 export const CHAPTERS = [
@@ -194,6 +195,29 @@ export const CHAPTERS = [
       Admin: 'Next.js',
       Site: 'Astro',
       Payments: 'Razorpay',
+    },
+  },
+  {
+    id: 'subtitle-lookup',
+    title: 'Subtitle Word Lookup',
+    org: 'side',
+    when: 'Sep to Nov 2026',
+    scene: 'subtitles',
+    headline: 'Click a subtitle word, get its meaning',
+    summary:
+      'A Chrome extension: click a word in Netflix, Prime Video or YouTube subtitles to see what it means in that line.',
+    transcript:
+      'On my own time I built Subtitle Word Lookup, a Chrome extension. Click any word in Netflix, Prime Video, YouTube, JioHotstar or SonyLIV subtitles. The video pauses and a card explains what that word means in that line, slang and idioms included. Each site has its own adapter, and lookups go to Gemini with a cache in front.',
+    metrics: [
+      { value: '5', label: 'streaming sites built in' },
+      { value: '24', label: 'explanation languages' },
+      { value: 'v1.0', label: 'on the Chrome Web Store' },
+    ],
+    stats: {
+      Platform: 'Chrome extension, Manifest V3',
+      Captions: 'MutationObserver, one adapter per site',
+      Popup: 'Shadow DOM, click guard via composedPath()',
+      AI: 'Gemini, model fallback, lookup cache',
     },
   },
   {
