@@ -259,7 +259,6 @@
 .pv-nar__text { font-size: max(13px, 1.6cqw); line-height: 1.55; }
 .pv-nar__text--2 { font-size: max(15px, 2.1cqw); line-height: 1.45; }
 .pv-nar__text--4 { font-size: max(18px, 2.8cqw); font-weight: 800; line-height: 1.25; }
-.pv-nar .pv-w.is-now { box-shadow: 0 0 0 0.15em var(--pv-accent); }
 .pv-nar__metrics { display: flex; flex-wrap: wrap; gap: 0.8cqw; margin-top: 1.6cqw; }
 .pv-nar .pv-metric { padding: 0.6cqw 1cqw; border-radius: 0.8cqw; }
 .pv-nar .pv-metric strong { font-size: max(13px, 1.6cqw); }
@@ -573,12 +572,7 @@
 .pv-tx__text--4 { font-size: 22px; font-weight: 700; line-height: 1.35; }
 .pv-w { color: var(--pv-muted); transition: color 0.2s; }
 .pv-w.is-said { color: var(--pv-text); }
-.pv-w.is-now {
-  color: var(--pv-on-accent);
-  background: var(--pv-accent);
-  border-radius: 3px;
-  box-shadow: 0 0 0 2px var(--pv-accent);
-}
+.pv-w.is-now { color: var(--pv-text); }
 .pv-tx__metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .pv-metric {
   display: flex;

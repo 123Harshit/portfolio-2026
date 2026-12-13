@@ -5,15 +5,16 @@ import Icon from './Icon'
 import './PlayerView.css'
 
 // ---------- timeline model ----------
-// Chapter length comes from its 1x transcript, read at about 2.6 words a second.
-const WORDS_PER_SEC = 2.6
+// Chapter length comes from its 1x transcript, read at about 4 words a second
+// (a brisk reading pace, so the whole reel stays short).
+const WORDS_PER_SEC = 4
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const splitWords = (s) => s.trim().split(/\s+/)
 
 const TIMELINE = (() => {
   let acc = 0
   return CHAPTERS.map((c) => {
-    const dur = Math.max(7, Math.round((splitWords(c.transcript).length / WORDS_PER_SEC) * 10) / 10)
+    const dur = Math.max(5, Math.round((splitWords(c.transcript).length / WORDS_PER_SEC) * 10) / 10)
     const item = { ...c, start: acc, dur }
     acc += dur
     return item
