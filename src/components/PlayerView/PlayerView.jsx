@@ -8,7 +8,6 @@ import './PlayerView.css'
 // Chapter length comes from its 1x transcript, read at about 2.6 words a second.
 const WORDS_PER_SEC = 2.6
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const seg = (p, a, b) => clamp((p - a) / (b - a))
 const splitWords = (s) => s.trim().split(/\s+/)
 
 const TIMELINE = (() => {
@@ -75,6 +74,7 @@ function startFromHash() {
 
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 const isPortrait = () => window.matchMedia?.('(orientation: portrait)').matches
+const isSmall = () => window.matchMedia?.('(max-width: 640px)').matches
 
 // ---------- player ----------
 export default function PlayerView({ onExit }) {
@@ -89,8 +89,9 @@ export default function PlayerView({ onExit }) {
   const [captions, setCaptions] = useState(true)
   const [stats, setStats] = useState(false)
   const [help, setHelp] = useState(false)
-  const [tab, setTab] = useState('transcript')
-  const [pip, setPip] = useState(true)
+  const [chaptersOpen, setChaptersOpen] = useState(false)
+  const [pip, setPip] = useState(false)
+  const [small, setSmall] = useState(isSmall)
   const [fullscreen, setFullscreen] = useState(false)
   // iPhone Safari can't put an element in fullscreen, so there we fill the screen
   // ourselves and turn the player sideways while the phone is held upright.
@@ -192,13 +193,17 @@ export default function PlayerView({ onExit }) {
     const onHidden = () => document.hidden && setPlaying(false)
     const mq = window.matchMedia?.('(orientation: portrait)')
     const onTurn = () => setPortrait(isPortrait())
+    const mqSmall = window.matchMedia?.('(max-width: 640px)')
+    const onSize = () => setSmall(isSmall())
     document.addEventListener('fullscreenchange', onFs)
     document.addEventListener('visibilitychange', onHidden)
     mq?.addEventListener?.('change', onTurn)
+    mqSmall?.addEventListener?.('change', onSize)
     return () => {
       document.removeEventListener('fullscreenchange', onFs)
       document.removeEventListener('visibilitychange', onHidden)
       mq?.removeEventListener?.('change', onTurn)
+      mqSmall?.removeEventListener?.('change', onSize)
     }
   }, [])
 
@@ -265,6 +270,7 @@ export default function PlayerView({ onExit }) {
         break
       case 'Escape':
         if (help) setHelp(false)
+        else if (chaptersOpen) setChaptersOpen(false)
         else if (stats) setStats(false)
         else if (pseudoFs) setPseudoFs(false)
         else if (!document.fullscreenElement) onExit?.()
@@ -291,9 +297,15 @@ export default function PlayerView({ onExit }) {
   const spoken = Math.min(words.length, Math.floor(p * words.length * 1.06))
   const caption = useMemo(() => captionFor(text, spoken), [text, spoken])
   const upNext = TIMELINE[i + 1]
-  // Lower third: names the chapter and says what it's about for its first few seconds.
+  // The narration lives on the screen: story chapters become a slide with the
+  // words on the left and the animation on the right. Phones are too narrow for
+  // that, so there the words sit right under the picture (until fullscreen).
   const isStory = i > 0 && i < TIMELINE.length - 1
-  const lower = isStory ? Math.min(seg(p, 0, 0.04), 1 - seg(p, 0.2, 0.25)) : 0
+  const split = isStory && (!small || isFull)
+  const below = small && !isFull
+  const narration = (
+    <Narration c={c} i={i} words={words} spoken={spoken} rate={rate} upNext={p > 0.8 ? upNext : null} />
+  )
 
   const statRows = [
     ['Chapter', `${c.id} (${i + 1}/${TIMELINE.length})`],
@@ -350,22 +362,17 @@ export default function PlayerView({ onExit }) {
           >
             <div className="pv__stage" onClick={onStageClick}>
               <div className="pv__frame">
-                <Scene chapter={c} p={p} />
+                {split ? (
+                  <div className="pv-slide" data-org={c.org}>
+                    {narration}
+                    <div className="pv-slide__visual">
+                      <Scene chapter={c} p={p} />
+                    </div>
+                  </div>
+                ) : (
+                  <Scene chapter={c} p={p} />
+                )}
               </div>
-              {lower > 0 && (
-                <div
-                  className="pv__lower"
-                  data-org={c.org}
-                  style={{ opacity: lower, transform: `translateX(${(1 - lower) * -3}cqw)` }}
-                  aria-hidden="true"
-                >
-                  <span className="pv__lower-k">
-                    Chapter {i} of {TIMELINE.length - 2} · {orgLine(c)}
-                  </span>
-                  <strong className="pv__lower-t">{c.title}</strong>
-                  <span className="pv__lower-h">{c.headline}</span>
-                </div>
-              )}
             </div>
             <div className="pv-sr" aria-live="polite">
               Chapter {i}: {c.title}. {c.headline}
@@ -383,13 +390,7 @@ export default function PlayerView({ onExit }) {
                   </Fragment>
                 ))}
               </div>
-            ) : (
-              <div className="pv__title">
-                <span className="pv__title-n">{String(i).padStart(2, '0')}</span>
-                <span className="pv__title-name">{c.title}</span>
-                <span className="pv__title-when">{c.headline}</span>
-              </div>
-            )}
+            ) : null}
 
             {!playing && !ended && (
               <button className="pv__bigplay" onClick={togglePlay} aria-label="Play">
@@ -397,7 +398,7 @@ export default function PlayerView({ onExit }) {
               </button>
             )}
 
-            {captions && rate !== 4 && lower === 0 && (
+            {captions && rate !== 4 && !split && !below && (
               <div className="pv__cc" aria-hidden="true">
                 {caption}
               </div>
@@ -426,6 +427,15 @@ export default function PlayerView({ onExit }) {
                 <span className="pv-chap">· {c.title}</span>
                 <span className="pv-spacer" />
                 <button
+                  className={`pv-btn ${chaptersOpen ? 'is-on' : ''}`}
+                  onClick={() => setChaptersOpen((v) => !v)}
+                  aria-pressed={chaptersOpen}
+                  aria-label="Chapters"
+                  title="Chapters"
+                >
+                  <Icon name="chapters" />
+                </button>
+                <button
                   className="pv-speed"
                   onClick={() => cycleSpeed(1)}
                   aria-label={`Speed ${rate}x, ${mode}. Change speed (S)`}
@@ -434,7 +444,7 @@ export default function PlayerView({ onExit }) {
                   {rate}x <span>{mode}</span>
                 </button>
                 <button
-                  className={`pv-btn ${captions ? 'is-on' : ''}`}
+                  className={`pv-btn pv-btn--cc ${captions ? 'is-on' : ''}`}
                   onClick={() => setCaptions((v) => !v)}
                   aria-pressed={captions}
                   aria-label="Captions (C)"
@@ -443,7 +453,7 @@ export default function PlayerView({ onExit }) {
                   <Icon name="cc" />
                 </button>
                 <button
-                  className={`pv-btn ${stats ? 'is-on' : ''}`}
+                  className={`pv-btn pv-btn--stats ${stats ? 'is-on' : ''}`}
                   onClick={() => setStats((v) => !v)}
                   aria-pressed={stats}
                   aria-label="Stats for nerds (I)"
@@ -460,10 +470,43 @@ export default function PlayerView({ onExit }) {
                   <Icon name={isFull ? 'fullscreenExit' : 'fullscreen'} />
                 </button>
               </div>
-              <div className="pv-now">
-                <b>{String(i).padStart(2, '0')}</b> {c.title} <span>· {c.headline}</span>
-              </div>
             </div>
+
+            {chaptersOpen && (
+              <div className="pv-chlist" role="dialog" aria-label="Chapters">
+                <div className="pv-chlist__head">
+                  <strong>Chapters</strong>
+                  <button className="pv-btn" onClick={() => setChaptersOpen(false)} aria-label="Close chapters">
+                    <Icon name="close" size={20} />
+                  </button>
+                </div>
+                <ol className="pv-chapters">
+                {TIMELINE.map((ch, n) => (
+                  <li key={ch.id}>
+                    <button
+                      className={`pv-chapter ${n === i ? 'is-active' : ''}`}
+                      onClick={() => {
+                        goChapter(n)
+                        setChaptersOpen(false)
+                      }}
+                      aria-current={n === i ? 'true' : undefined}
+                    >
+                      <span className="pv-chapter__thumb" inert>
+                        <Scene chapter={ch} p={0.85} />
+                      </span>
+                      <span className="pv-chapter__text">
+                        <strong>{ch.title}</strong>
+                        <span>{orgLine(ch)}</span>
+                      </span>
+                      <span className="pv-chapter__time">{fmt(ch.start / rate)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              </div>
+            )}
+
+            {below && <div className="pv-below">{narration}</div>}
 
             {help && (
               <div className="pv-help" onClick={(e) => e.target === e.currentTarget && setHelp(false)}>
@@ -494,78 +537,43 @@ export default function PlayerView({ onExit }) {
           </p>
         </div>
 
-        <aside className="pv-panel">
-          <div className="pv-panel__tabs" role="tablist">
-            <button role="tab" aria-selected={tab === 'transcript'} onClick={() => setTab('transcript')}>
-              Transcript
-            </button>
-            <button role="tab" aria-selected={tab === 'chapters'} onClick={() => setTab('chapters')}>
-              Chapters
-            </button>
-          </div>
-          <div className="pv-panel__body">
-            {tab === 'transcript' ? (
-              <div className="pv-tx">
-                <div className="pv-tx__meta">
-                  Chapter {i} · {orgLine(c)}
-                </div>
-                <h3 className="pv-tx__title">{c.title}</h3>
-                <p className={`pv-tx__text pv-tx__text--${rate}`}>
-                  {words.map((w, k) => (
-                    <Fragment key={k}>
-                      <span className={`pv-w ${k < spoken ? 'is-said' : ''} ${k === spoken ? 'is-now' : ''}`}>{w}</span>{' '}
-                    </Fragment>
-                  ))}
-                </p>
-                {c.metrics.length > 0 && (
-                  <div className="pv-tx__metrics">
-                    {c.metrics.map((m) => (
-                      <div className="pv-metric" key={m.value}>
-                        <strong>{m.value}</strong>
-                        <span>{m.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <p className="pv-tx__mode">
-                  Reading mode: {rate}x, {mode.toLowerCase()}.{' '}
-                  {rate === 1 ? 'Try 2x or 4x for a shorter version.' : 'Switch to 1x for the full story.'}
-                </p>
-                {upNext && (
-                  <button className="pv-upnext" onClick={next}>
-                    <span>Up next</span>
-                    <strong>{upNext.title}</strong>
-                    <em>{orgLine(upNext)}</em>
-                  </button>
-                )}
-              </div>
-            ) : (
-              <ol className="pv-chapters">
-                {TIMELINE.map((ch, n) => (
-                  <li key={ch.id}>
-                    <button
-                      className={`pv-chapter ${n === i ? 'is-active' : ''}`}
-                      onClick={() => goChapter(n)}
-                      aria-current={n === i ? 'true' : undefined}
-                    >
-                      <span className="pv-chapter__thumb" inert>
-                        <Scene chapter={ch} p={0.85} />
-                      </span>
-                      <span className="pv-chapter__text">
-                        <strong>{ch.title}</strong>
-                        <span>{orgLine(ch)}</span>
-                      </span>
-                      <span className="pv-chapter__time">{fmt(ch.start / rate)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-        </aside>
       </div>
 
       {pip && <ContactPip onClose={() => setPip(false)} />}
+    </div>
+  )
+}
+
+// ---------- narration: the words for this chapter, on screen ----------
+function Narration({ c, i, words, spoken, rate, upNext }) {
+  const isStory = i > 0 && i < TIMELINE.length - 1
+  return (
+    <div className="pv-nar" data-org={c.org}>
+      <div className="pv-nar__k">
+        {isStory ? `Chapter ${i} of ${TIMELINE.length - 2} · ` : ''}
+        {orgLine(c)}
+      </div>
+      <h3 className="pv-nar__t">{c.title}</h3>
+      <p className={`pv-nar__text pv-nar__text--${rate}`}>
+        {words.map((w, k) => (
+          <Fragment key={k}>
+            <span className={`pv-w ${k < spoken ? 'is-said' : ''} ${k === spoken ? 'is-now' : ''}`}>{w}</span>{' '}
+          </Fragment>
+        ))}
+      </p>
+      {c.metrics.length > 0 && (
+        <div className="pv-nar__metrics">
+          {c.metrics.map((m) => (
+            <div className="pv-metric" key={m.value}>
+              <strong>{m.value}</strong>
+              <span>{m.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="pv-nar__next" style={{ opacity: upNext ? 1 : 0 }}>
+        {upNext ? `Up next · ${upNext.title}` : ' '}
+      </div>
     </div>
   )
 }

@@ -97,7 +97,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding: 20px 24px;
 }
@@ -214,6 +214,87 @@
 }
 .pv__player.is-idle .pv__chrome,
 .pv__player.is-idle .pv__title { opacity: 0; }
+
+/* ---------- narration on the stage ---------- */
+.pv-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 38cqw minmax(0, 1fr);
+  gap: 3.5cqw;
+  align-items: center;
+  padding: 3.5cqw 4cqw calc(84px + 2cqw);
+  background:
+    radial-gradient(60cqw 40cqw at 85% 0%, rgba(52, 211, 153, 0.08), transparent 70%),
+    #060a08;
+}
+.pv__player.is-idle .pv-slide { padding-bottom: 4cqw; }
+.pv-slide__visual {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.2cqw;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 0.12cqw solid var(--pv-line);
+  box-shadow: 0 2cqw 5cqw -2cqw rgba(0, 0, 0, 0.7);
+}
+.pv-slide__visual .sc { padding: 5cqw; }
+
+.pv-nar { display: flex; flex-direction: column; min-width: 0; color: var(--pv-text); }
+.pv-nar__k {
+  font-size: max(11px, 1.15cqw);
+  font-weight: 700;
+  color: var(--pv-accent);
+}
+.pv-nar[data-org='deloitte'] .pv-nar__k { color: var(--pv-deloitte); }
+.pv-nar[data-org='knoqq'] .pv-nar__k { color: var(--pv-knoqq); }
+.pv-nar[data-org='side'] .pv-nar__k { color: var(--pv-side); }
+.pv-nar__t {
+  margin: 0.4cqw 0 1.2cqw;
+  font-size: max(18px, 3.4cqw);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.pv-nar__text { font-size: max(13px, 1.6cqw); line-height: 1.55; }
+.pv-nar__text--2 { font-size: max(15px, 2.1cqw); line-height: 1.45; }
+.pv-nar__text--4 { font-size: max(18px, 2.8cqw); font-weight: 800; line-height: 1.25; }
+.pv-nar .pv-w.is-now { box-shadow: 0 0 0 0.15em var(--pv-accent); }
+.pv-nar__metrics { display: flex; flex-wrap: wrap; gap: 0.8cqw; margin-top: 1.6cqw; }
+.pv-nar .pv-metric { padding: 0.6cqw 1cqw; border-radius: 0.8cqw; }
+.pv-nar .pv-metric strong { font-size: max(13px, 1.6cqw); }
+.pv-nar .pv-metric span { font-size: max(10px, 1cqw); }
+.pv-nar__next { margin-top: 1.4cqw; font-size: max(11px, 1.15cqw); font-weight: 700; color: var(--pv-muted); transition: opacity 0.3s; }
+
+/* phones: the words sit under the picture */
+.pv-below { padding: 14px 14px 16px; border-top: 1px solid var(--pv-line); background: var(--pv-surface); }
+.pv-below .pv-nar__k { font-size: 12px; }
+.pv-below .pv-nar__t { font-size: 22px; margin: 2px 0 10px; }
+.pv-below .pv-nar__text { font-size: 15px; }
+.pv-below .pv-nar__text--2 { font-size: 17px; }
+.pv-below .pv-nar__text--4 { font-size: 20px; }
+.pv-below .pv-nar__metrics { gap: 8px; margin-top: 12px; }
+.pv-below .pv-metric { padding: 6px 10px; border-radius: 8px; }
+.pv-below .pv-metric strong { font-size: 15px; }
+.pv-below .pv-metric span { font-size: 11px; }
+.pv-below .pv-nar__next { font-size: 12px; margin-top: 10px; }
+
+/* chapters drawer */
+.pv-chlist {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: min(380px, 85%);
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 18, 15, 0.96);
+  border-left: 1px solid var(--pv-line);
+  backdrop-filter: blur(10px);
+}
+.pv-chlist__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--pv-line); }
+.pv-chlist .pv-chapters { margin: 0; padding: 8px; overflow: auto; }
 
 /* lower third: what this chapter is about */
 .pv__lower {
@@ -653,6 +734,12 @@
   .pv__frame .sc { padding: 5cqw; }
   .pv--pip .pv__body { padding-bottom: 150px; }
   .pv--pip .pv-panel__body { padding-bottom: 20px; }
+}
+
+/* Phones: the words are under the picture, so captions and stats only matter in fullscreen. */
+@media (max-width: 640px) {
+  .pv__player:not(.is-fs):not(.is-pseudo-fs) .pv-btn--cc,
+  .pv__player:not(.is-fs):not(.is-pseudo-fs) .pv-btn--stats { display: none; }
 }
 
 /* Phones in fullscreen: back to the overlay layout. */
