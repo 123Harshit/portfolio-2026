@@ -34,7 +34,7 @@ function Intro({ p }) {
   const a = ease(seg(p, 0, 0.3))
   const b = ease(seg(p, 0.2, 0.5))
   const line = ease(seg(p, 0.4, 1))
-  const years = ['2021', '2022', '2023', '2024', '2025', '2026']
+  const years = ['2026', '2025', '2024', '2023', '2022', '2021'] // newest first, like the chapters
   return (
     <>
       <div className="sc-glow" style={{ opacity: 0.35 + 0.65 * a }} />
@@ -433,6 +433,56 @@ function Subtitles({ p }) {
   )
 }
 
+// Four Deloitte projects in one chapter: each tile plays its own scene, newest first.
+function Deloitte({ p }) {
+  const tiles = [
+    { label: 'Okta to AuthHub', when: '2024', S: Auth },
+    { label: 'GPT-4 Office add-ins', when: '2023', S: GenAI },
+    { label: 'GraphQL schema editor', when: '2022', S: Schema },
+    { label: 'Onboarding portal', when: '2021', S: Portal },
+  ]
+  const now = Math.min(tiles.length - 1, Math.floor(p * tiles.length))
+  const ladder = ['SE II', 'SE I', 'Intern']
+  return (
+    <div className="sc-dl">
+      <div className="sc-dl__tiles">
+        {tiles.map((tile, i) => {
+          const { label, when } = tile
+          const TileScene = tile.S
+          const start = i * 0.18
+          return (
+            <div
+              key={label}
+              className={`sc-dl__tile ${i === now ? 'is-now' : ''}`}
+              style={{ opacity: 0.3 + 0.7 * seg(p, start, start + 0.06) }}
+            >
+              <div className="sc-dl__shot">
+                <div className="sc">
+                  <TileScene p={seg(p, start, start + 0.4)} />
+                </div>
+              </div>
+              <div className="sc-dl__label">
+                <span>{label}</span>
+                <em>{when}</em>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <div className="sc-dl__side">
+        <div className="sc-tag">Deloitte (HashedIn)</div>
+        <div className="sc-dl__years">2021 to 2024</div>
+        <ol className="sc-dl__ladder">
+          {ladder.map((r, i) => (
+            <li key={r} className={p > 0.05 + i * 0.3 ? 'is-on' : ''}>{r}</li>
+          ))}
+        </ol>
+        <div className="sc-note">Gurgaon · promoted twice</div>
+      </div>
+    </div>
+  )
+}
+
 function Outro({ p }) {
   const a = ease(seg(p, 0, 0.3))
   return (
@@ -467,6 +517,7 @@ const SCENES = {
   health: Health,
   knoqq: Knoqq,
   subtitles: Subtitles,
+  deloitte: Deloitte,
   outro: Outro,
 }
 

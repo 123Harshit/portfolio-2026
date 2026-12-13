@@ -672,7 +672,7 @@
 .sc-sub { font-size: 2.1cqw; color: var(--pv-muted, #94a8a0); }
 .sc-reel { margin-top: 5cqw; }
 .sc-reel__track { height: 0.5cqw; border-radius: 1cqw; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.sc-reel__fill { height: 100%; background: linear-gradient(90deg, var(--pv-deloitte, #7dd3fc), var(--pv-accent, #6ee7b7)); }
+.sc-reel__fill { height: 100%; background: linear-gradient(90deg, var(--pv-accent, #6ee7b7), var(--pv-deloitte, #7dd3fc)); }
 .sc-reel__years { display: flex; justify-content: space-between; margin-top: 1cqw; font-size: 1.4cqw; font-weight: 700; color: rgba(255, 255, 255, 0.25); }
 .sc-reel__years .is-on { color: var(--pv-text, #e2ede7); }
 .sc-outro__actions { display: flex; gap: 1.2cqw; margin-top: 3cqw; }
@@ -935,3 +935,32 @@
   color: rgba(255, 255, 255, 0.3);
 }
 .sc-subs__sites span.is-on { color: var(--pv-side, #f9a8d4); border-color: rgba(249, 168, 212, 0.5); background: rgba(249, 168, 212, 0.08); }
+
+/* deloitte: four projects in one chapter */
+.sc-dl { display: grid; grid-template-columns: 56cqw 1fr; gap: 4cqw; align-items: center; }
+.sc-dl__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw 2cqw; }
+.sc-dl__tile { display: grid; gap: 0.6cqw; }
+.sc-dl__shot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 1cqw;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 0.15cqw solid var(--pv-line, #2a3b33);
+}
+.sc-dl__shot .sc { padding: 5cqw; }
+.sc-dl__tile.is-now .sc-dl__shot { border-color: var(--pv-deloitte, #7dd3fc); box-shadow: 0 0 2cqw rgba(125, 211, 252, 0.2); }
+.sc-dl__label { display: flex; justify-content: space-between; font-size: 1.4cqw; font-weight: 700; }
+.sc-dl__label em { font-style: normal; color: var(--pv-muted, #94a8a0); }
+.sc-dl__years { font-size: 3.4cqw; font-weight: 900; letter-spacing: -0.1cqw; margin-bottom: 2cqw; }
+.sc-dl__ladder { list-style: none; display: grid; gap: 1cqw; }
+.sc-dl__ladder li {
+  font-size: 1.8cqw;
+  font-weight: 800;
+  padding: 1cqw 1.6cqw;
+  border-radius: 1cqw;
+  border: 0.15cqw solid var(--pv-line, #2a3b33);
+  color: rgba(255, 255, 255, 0.3);
+}
+.sc-dl__ladder li.is-on { color: var(--pv-text, #e2ede7); border-color: rgba(125, 211, 252, 0.5); }
+.sc-dl__ladder li:first-child.is-on { color: var(--pv-deloitte, #7dd3fc); }
