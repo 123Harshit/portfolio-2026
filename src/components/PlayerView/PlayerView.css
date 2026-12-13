@@ -215,6 +215,62 @@
 .pv__player.is-idle .pv__chrome,
 .pv__player.is-idle .pv__title { opacity: 0; }
 
+/* lower third: what this chapter is about */
+.pv__lower {
+  position: absolute;
+  left: 3cqw;
+  bottom: 100px;
+  z-index: 2;
+  max-width: 62cqw;
+  display: grid;
+  gap: 0.3cqw;
+  padding: 1.3cqw 2.2cqw 1.4cqw 1.6cqw;
+  border-left: max(3px, 0.45cqw) solid var(--pv-accent);
+  border-radius: 0 1cqw 1cqw 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+.pv__lower[data-org='deloitte'] { border-left-color: var(--pv-deloitte); }
+.pv__lower[data-org='knoqq'] { border-left-color: var(--pv-knoqq); }
+.pv__lower[data-org='side'] { border-left-color: var(--pv-side); }
+.pv__lower-k { font-size: max(10px, 1.25cqw); font-weight: 700; color: var(--pv-muted); }
+.pv__lower-t { font-size: max(16px, 3.2cqw); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+.pv__lower-h { font-size: max(12px, 1.8cqw); color: rgba(255, 255, 255, 0.88); }
+.pv__player.is-idle .pv__lower { bottom: 28px; }
+
+.pv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pv-now { display: none; }
+
+/* phone fullscreen when the browser can't do real fullscreen (iPhone) */
+.pv__player.is-pseudo-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.pv__player.is-rotated {
+  inset: auto;
+  top: 0;
+  left: 100vw;
+  width: 100dvh;
+  height: 100vw;
+  transform-origin: top left;
+  transform: rotate(90deg);
+}
+
 /* ---------- scrubber ---------- */
 .pv-scrub {
   position: relative;
@@ -597,6 +653,53 @@
   .pv__frame .sc { padding: 5cqw; }
   .pv--pip .pv__body { padding-bottom: 150px; }
   .pv--pip .pv-panel__body { padding-bottom: 20px; }
+}
+
+/* Phones in fullscreen: back to the overlay layout. */
+@media (max-width: 640px) {
+  .pv-now {
+    display: block;
+    padding: 0 6px 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pv-now b { color: var(--pv-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pv-now span { color: var(--pv-muted); }
+  .pv__lower { left: 8px; bottom: 8px; max-width: 85%; padding: 6px 10px; }
+  .pv__lower-t { font-size: 15px; }
+  .pv__lower-h { font-size: 11px; }
+  .pv__lower-k { display: none; }
+  .pv__player.is-fs .pv__lower-k,
+  .pv__player.is-pseudo-fs .pv__lower-k { display: block; }
+
+  .pv__player.is-fs,
+  .pv__player.is-pseudo-fs { display: block; }
+  .pv__player.is-fs .pv__stage,
+  .pv__player.is-pseudo-fs .pv__stage { position: absolute; inset: 0; width: auto; height: auto; }
+  .pv__player.is-fs .pv__chrome,
+  .pv__player.is-pseudo-fs .pv__chrome {
+    position: absolute;
+    padding: 24px 14px 6px;
+    border-top: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 55%, transparent);
+  }
+  .pv__player.is-fs.is-idle .pv__chrome,
+  .pv__player.is-pseudo-fs.is-idle .pv__chrome { opacity: 0; }
+  .pv__player.is-fs .pv__title,
+  .pv__player.is-pseudo-fs .pv__title { display: flex; }
+  .pv__player.is-fs .pv__cc,
+  .pv__player.is-pseudo-fs .pv__cc { display: block; bottom: 76px; }
+  .pv__player.is-fs .pv-now,
+  .pv__player.is-pseudo-fs .pv-now { display: none; }
+  .pv__player.is-fs .pv__bigplay,
+  .pv__player.is-pseudo-fs .pv__bigplay { top: 50%; }
+  .pv__player.is-fs .pv__frame .sc,
+  .pv__player.is-pseudo-fs .pv__frame .sc { padding: 6cqw 6cqw 13cqw; }
+  .pv__player.is-fs .pv__lower,
+  .pv__player.is-pseudo-fs .pv__lower { left: 3cqw; bottom: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
