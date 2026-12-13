@@ -1,0 +1,179 @@
+/* NeoPOP-inspired layer (after CRED's open-source NeoPOP design system):
+   pop-black ground, one lime accent, serif display headings, spaced caps
+   labels, sharp edges and "plunk" buttons with a 45° extruded edge that
+   presses in when clicked. Loaded after App.css so it wins ties. */
+
+/* ---------- type ---------- */
+.hero__title,
+.works__heading,
+.process__heading,
+.experience__heading,
+.ai-dev__heading,
+.cta__title,
+.featured__card-info h3,
+.side-card__title,
+.works__subhead {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.hero__title {
+  font-weight: 800;
+  line-height: 1;
+}
+
+.featured__label,
+.side-card__kicker,
+.experience__type,
+.skills__column-title,
+.works__item-tag,
+.hero__badge,
+.process__number,
+.featured__card-link,
+.navbar__link {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.hero__badge,
+.works__item-tag,
+.side-card__kicker {
+  font-size: 11px;
+}
+
+.navbar__link {
+  font-size: 12px;
+}
+
+/* ---------- no glow blobs: NeoPOP is flat black with hard colour ---------- */
+.hero__blob,
+.cta__blob {
+  display: none;
+}
+
+/* ---------- plunk buttons ---------- */
+.navbar__cta,
+.hero__btn--primary,
+.side-card__link,
+.cta__btn,
+.hero__btn--secondary,
+.navbar__player,
+.side-card__play {
+  position: relative;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.navbar__cta,
+.hero__btn--primary,
+.side-card__link,
+.cta__btn {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  box-shadow:
+    1px 1px 0 var(--primary-edge),
+    2px 2px 0 var(--primary-edge),
+    3px 3px 0 var(--primary-edge),
+    4px 4px 0 var(--primary-edge);
+}
+
+.hero__btn--secondary,
+.navbar__player,
+.side-card__play {
+  background: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--on-surface);
+  box-shadow:
+    1px 1px 0 #8a8a8a,
+    2px 2px 0 #8a8a8a,
+    3px 3px 0 #8a8a8a,
+    4px 4px 0 #8a8a8a;
+}
+
+.navbar__cta:hover,
+.hero__btn--primary:hover,
+.side-card__link:hover,
+.cta__btn:hover,
+.hero__btn--secondary:hover,
+.navbar__player:hover,
+.side-card__play:hover {
+  transform: translate(-1px, -1px);
+  filter: none;
+  opacity: 1;
+}
+
+.navbar__cta:hover,
+.hero__btn--primary:hover,
+.side-card__link:hover,
+.cta__btn:hover {
+  background: var(--primary);
+  box-shadow:
+    1px 1px 0 var(--primary-edge),
+    2px 2px 0 var(--primary-edge),
+    3px 3px 0 var(--primary-edge),
+    4px 4px 0 var(--primary-edge),
+    5px 5px 0 var(--primary-edge);
+}
+
+.hero__btn--secondary:hover,
+.navbar__player:hover,
+.side-card__play:hover {
+  background: var(--background);
+  border-color: var(--on-surface);
+}
+
+.navbar__cta:active,
+.hero__btn--primary:active,
+.side-card__link:active,
+.cta__btn:active,
+.hero__btn--secondary:active,
+.navbar__player:active,
+.side-card__play:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.hero__btn--play {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---------- cards: flat panels with a hairline ---------- */
+.works__item,
+.featured__card,
+.ai-dev__card,
+.side-card {
+  border-radius: 0;
+}
+
+.side-card--knoqq,
+.side-card--subs {
+  background: var(--surface-container-low);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__cta,
+  .hero__btn--primary,
+  .side-card__link,
+  .cta__btn,
+  .hero__btn--secondary,
+  .navbar__player,
+  .side-card__play {
+    transition: none;
+  }
+}
+
+/* Icon ligatures must stay lowercase, or "play_circle" stops being an icon. */
+.material-symbols-outlined {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}

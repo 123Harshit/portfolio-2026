@@ -1,31 +1,34 @@
 :root {
-  --primary: #6ee7b7;
-  --primary-container: #34d399;
-  --on-primary: #022c22;
-  --on-primary-container: #065f46;
+  /* NeoPOP-inspired palette: pop black, white, one sharp lime accent */
+  --primary: #E5FE40;
+  --primary-container: #E5FE40;
+  --on-primary: #0d0d0d;
+  --on-primary-container: #454C13;
+  --primary-edge: #8C9C28;
 
-  --secondary: #a7f3d0;
-  --secondary-container: #1a3a2a;
-  --on-secondary-container: #6ee7b7;
+  --secondary: #B49AFF;
+  --secondary-container: #20104D;
+  --on-secondary-container: #D2C2FF;
 
-  --background: #080c0a;
-  --surface: #080c0a;
-  --surface-dim: #080c0a;
-  --surface-container-lowest: #060a08;
-  --surface-container-low: #111a15;
-  --surface-container: #162019;
-  --surface-container-high: #1e2d25;
-  --surface-container-highest: #273830;
-  --surface-bright: #2d4038;
+  --background: #0d0d0d;
+  --surface: #0d0d0d;
+  --surface-dim: #0d0d0d;
+  --surface-container-lowest: #0a0a0a;
+  --surface-container-low: #121212;
+  --surface-container: #161616;
+  --surface-container-high: #1f1f1f;
+  --surface-container-highest: #262626;
+  --surface-bright: #3d3d3d;
 
-  --on-surface: #e2ede7;
-  --on-surface-variant: #94a8a0;
-  --on-background: #e2ede7;
+  --on-surface: #fbfbfb;
+  --on-surface-variant: #9a9a9a;
+  --on-background: #fbfbfb;
 
-  --outline: #5a7068;
-  --outline-variant: #2a3b33;
+  --outline: #3d3d3d;
+  --outline-variant: #2a2a2a;
 
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --nav-height: 72px;
 
   font-family: var(--font);
@@ -68,7 +71,7 @@ a {
 }
 
 ::selection {
-  background: rgba(110, 231, 183, 0.2);
+  background: rgba(229, 254, 64, 0.3);
   color: var(--on-surface);
 }
 

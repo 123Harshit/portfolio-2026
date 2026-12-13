@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Navbar from './components/Navbar'
 import './App.css'
+import './neopop.css'
 
 // Loaded only when someone opens it, so the main page bundle doesn't grow.
 const PlayerView = lazy(() => import('./components/PlayerView/PlayerView'))

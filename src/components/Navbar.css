@@ -5,9 +5,9 @@
   transform: translateX(-50%);
   width: 90%;
   max-width: 960px;
-  border-radius: 16px;
-  border: 1px solid rgba(42, 59, 51, 0.4);
-  background: rgba(8, 12, 10, 0.6);
+  border-radius: 0;
+  border: 1px solid rgba(61, 61, 61, 0.4);
+  background: rgba(13, 13, 13, 0.6);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   z-index: 50;
@@ -15,8 +15,8 @@
 }
 
 .navbar--scrolled {
-  box-shadow: 0 20px 50px -20px rgba(0, 20, 10, 0.5);
-  background: rgba(8, 12, 10, 0.9);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+  background: rgba(13, 13, 13, 0.9);
 }
 
 .navbar__inner {
@@ -74,7 +74,7 @@
   background: var(--primary-container);
   color: var(--on-primary);
   padding: 8px 20px;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -122,11 +122,11 @@
   top: 68px;
   left: 0;
   right: 0;
-  background: rgba(8, 12, 10, 0.95);
+  background: rgba(13, 13, 13, 0.95);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-radius: 0 0 16px 16px;
-  border-top: 1px solid rgba(42, 59, 51, 0.4);
+  border-radius: 0;
+  border-top: 1px solid rgba(61, 61, 61, 0.4);
   padding: 24px 32px;
   gap: 20px;
 }
@@ -144,7 +144,7 @@
   gap: 6px;
   height: 36px;
   padding: 0 14px;
-  border-radius: 8px;
+  border-radius: 0;
   border: 1px solid var(--outline-variant);
   background: var(--surface-container);
   color: var(--primary);
