@@ -357,7 +357,7 @@ export default function PlayerView({ onExit }) {
         <div className="pv__main">
           <div
             ref={playerRef}
-            className={`pv__player ${playing && idle ? 'is-idle' : ''} ${fullscreen ? 'is-fs' : ''} ${
+            className={`pv__player ${playing && idle && !isFull ? 'is-idle' : ''} ${fullscreen ? 'is-fs' : ''} ${
               pseudoFs ? 'is-pseudo-fs' : ''
             } ${pseudoFs && portrait ? 'is-rotated' : ''}`}
           >
